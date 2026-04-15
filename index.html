@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="weather-default">
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <h1>WeatherNow</h1>
+      <p class="subtitle">Real-time weather at a glance</p>
+    </header>
+
+    <section class="search-panel card">
+      <form id="search-form" autocomplete="off">
+        <label class="sr-only" for="city-input">Search city</label>
+        <input id="city-input" name="city" type="text" placeholder="Search city..." />
+        <button type="submit">Search</button>
+      </form>
+      <button id="locate-btn" class="ghost-btn" type="button">Use My Location</button>
+      <div id="recent-wrap">
+        <p class="small-title">Recent Searches</p>
+        <div id="recent-list" class="chip-row"></div>
+      </div>
+    </section>
+
+    <section class="current card" id="current-card">
+      <div class="current-main">
+        <p id="city-name" class="city-name">Loading...</p>
+        <p id="temp" class="temp">--°C</p>
+        <p id="condition" class="condition">Fetching weather</p>
+      </div>
+      <div class="current-meta">
+        <div class="meta-item">
+          <span>Feels Like</span>
+          <strong id="feels-like">--°C</strong>
+        </div>
+        <div class="meta-item">
+          <span>Humidity</span>
+          <strong id="humidity">--%</strong>
+        </div>
+        <div class="meta-item">
+          <span>Wind</span>
+          <strong id="wind">-- km/h</strong>
+        </div>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>24-Hour Forecast</h2>
+      <div id="hourly-list" class="hourly-scroll"></div>
+    </section>
+
+    <section class="card">
+      <h2>7-Day Forecast</h2>
+      <div id="daily-list" class="daily-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
